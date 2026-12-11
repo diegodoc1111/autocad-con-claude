@@ -1,0 +1,6 @@
+_cuerpo.html
+_meta.json
+__pycache__/
+*.pyc
+*.dxf
+.DS_Store

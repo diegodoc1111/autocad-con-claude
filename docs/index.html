@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las 5 skills con las que Claude hace tus planos de AutoCAD (gratis)</title>
+<meta name="description" content="Las 5 skills de mi video para que Claude Code te haga planos de AutoCAD: planta arquitectónica, cuadro de construcción, perfil de terreno, brida mecánica y diagrama unifilar. Qué pedirle y cómo instalarlas.">
+<meta property="og:title" content="Las 5 skills con las que Claude hace tus planos de AutoCAD">
+<meta property="og:description" content="Le describes el plano y te entrega el archivo listo para abrir en AutoCAD. Gratis, en español.">
+<meta property="og:image" content="https://diegodoc1111.github.io/autocad-con-claude/img/og.jpg">
+<meta property="og:url" content="https://diegodoc1111.github.io/autocad-con-claude/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #EEE8DB; --tinta: #1F1D1A; --texto: #3A3733; --suave: #6E6A63;
+    --terra: #D9774F; --terra-osc: #B85C37; --rosa: #F6DED5; --carta: #FBF8F2; --linea: #E0D8C8; --term: #1E1C1A;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 17px/1.6 var(--sans); }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 22px 64px; }
+  .cabeza { display: flex; align-items: flex-end; gap: 18px; margin: 8px 0 18px; }
+  .cabeza img { width: 92px; height: auto; image-rendering: pixelated; flex: none; }
+  .etiqueta { display: inline-block; font: 600 13px/1 var(--mono); letter-spacing: .08em; color: var(--terra-osc); background: var(--rosa); padding: 8px 12px; border-radius: 999px; }
+  h1 { font: 400 clamp(40px, 8.5vw, 62px)/1.02 var(--serif); color: var(--tinta); margin: 14px 0 14px; letter-spacing: -.01em; }
+  h1 em, h2 em { color: var(--terra); }
+  .bajada { font-size: 19px; margin: 0 0 22px; } .bajada strong { color: var(--tinta); }
+  .foto { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--linea); box-shadow: 0 10px 30px rgba(30,20,15,.18); margin: 0 0 10px; }
+  .pie { font-size: 14px; color: var(--suave); margin: 0 0 24px; }
+  .avisos { display: grid; gap: 10px; margin: 0 0 34px; padding: 0; list-style: none; }
+  .avisos li { background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 16px; font-size: 15.5px; }
+  .avisos li b { color: var(--tinta); }
+  .paso { position: relative; margin: 0 0 30px; padding: 22px 20px 20px; background: var(--carta); border: 1px solid var(--linea); border-radius: 20px; }
+  .num { position: absolute; top: -16px; left: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--terra); color: #fff; font: 700 17px/36px var(--sans); text-align: center; box-shadow: 0 2px 0 var(--terra-osc); }
+  h2 { font: 400 30px/1.15 var(--serif); color: var(--tinta); margin: 8px 0 10px; }
+  h3 { font: 700 16px/1.3 var(--sans); color: var(--tinta); margin: 18px 0 6px; }
+  .paso p { margin: 0 0 12px; } .paso p:last-child { margin-bottom: 0; }
+  .paso ol, .paso ul { margin: 0 0 12px; padding-left: 22px; } .paso li { margin: 5px 0; }
+  a { color: var(--terra-osc); text-underline-offset: 3px; }
+  .boton { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 12px; padding: 16px 20px; border-radius: 999px; background: var(--terra); color: #fff; text-decoration: none; font: 700 18px/1.2 var(--sans); box-shadow: 0 3px 0 var(--terra-osc); border: 0; width: 100%; cursor: pointer; }
+  .boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--terra-osc); }
+  .nota { font-size: 14.5px; color: var(--suave); }
+  .term { background: var(--term); border-radius: 14px; overflow: hidden; margin: 12px 0 0; box-shadow: 0 6px 20px rgba(30,20,15,.22); }
+  .term .barra { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #2A2724; font: 12.5px var(--mono); color: #9E978C; }
+  .term .barra i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; } .term .barra span { margin-left: 8px; }
+  .term pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; font: 14px/1.7 var(--mono); color: #E8E2D6; white-space: pre-wrap; word-break: break-word; }
+  .term.largo pre { max-height: 420px; overflow-y: auto; }
+  .term .p { color: var(--terra); }
+  .term .ag { color: var(--terra); font-weight: 600; }
+  .sis { display: inline-block; font: 600 12px/1 var(--mono); letter-spacing: .06em; color: var(--terra-osc); background: var(--rosa); padding: 6px 10px; border-radius: 999px; margin: 14px 0 0; }
+  .copiar { margin-top: 10px; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; border: 1px solid var(--linea); background: #fff; color: var(--tinta); border-radius: 999px; padding: 8px 14px; font: 600 14px var(--sans); }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+  .acciones a { font: 600 14px var(--sans); }
+  .rondas { display: grid; gap: 10px; margin: 12px 0 0; }
+  .ronda { display: flex; gap: 14px; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; }
+  .ronda .n { flex: none; font-size: 26px; line-height: 1.1; width: 32px; }
+  .ronda b { color: var(--tinta); }
+  .seccion { margin: 44px 0 0; } .seccion h2 { font-size: 32px; }
+  details { background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; color: var(--tinta); } details p { margin: 10px 0 0; }
+  code { font: 14px var(--mono); background: #fff; border: 1px solid var(--linea); border-radius: 6px; padding: 1px 6px; }
+  .loop { display: block; background: var(--rosa); border: 1px solid #EBC3B3; border-left: 6px solid var(--terra); border-radius: 14px;
+          padding: 14px 16px; margin: 0 0 30px; font-size: 16px; color: var(--tinta); text-decoration: none; }
+  .loop b { color: var(--terra-osc); } .loop span { display: block; margin-top: 6px; font-weight: 700; color: var(--terra-osc); }
+  .imperio { margin: 48px 0 0; padding: 26px 22px 24px; border-radius: 22px; background: var(--tinta); color: #E8E2D6; }
+  .imperio h2 { color: #fff; font-size: 34px; margin-top: 0; } .imperio h2 em { color: var(--terra); }
+  .imperio p { margin: 0 0 14px; } .imperio b { color: #fff; }
+  .imperio ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
+  .imperio li { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 14px; }
+  .imperio .cifra { font: 400 26px/1.25 var(--serif); color: #fff; margin: 6px 0 16px; }
+  .imperio .cifra em { color: var(--terra); }
+  .imperio .boton { margin-bottom: 8px; } .imperio .nota { color: #B9B2A6; }
+  footer { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--linea); font-size: 15px; color: var(--suave); }
+  footer a { color: var(--tinta); font-weight: 700; text-decoration: none; } footer em { font-family: var(--serif); font-size: 19px; color: var(--terra); }
+
+  .paso .foto { margin: 14px 0 6px; }
+  .num.osc { background: var(--tinta); box-shadow: 0 2px 0 #000; }
+  .mania { display: block; font: 600 12.5px/1.2 var(--mono); letter-spacing: .06em; color: var(--suave); text-transform: uppercase; margin: 6px 0 0; }
+  .paso h2 + .mania { margin-top: -4px; }
+  .ronda code { font-size: 13px; }
+  ol.simple { margin: 0 0 12px; padding-left: 22px; } ol.simple li { margin: 6px 0; }
+  .once { gap: 6px; } .once .ronda { padding: 8px 12px; gap: 10px; font-size: 15px; line-height: 1.45; }
+  .once .ronda .n { font-size: 17px; width: 22px; line-height: 1.5; color: var(--terra-osc); font-weight: 700; }
+</style>
+<style>
+  .forma { margin: 0 0 22px; padding: 18px 18px 16px; background: #fff; border: 1px solid var(--linea); border-radius: 18px; }
+  .forma h3 { margin: 0 0 6px; font: 400 26px/1.15 var(--serif); color: var(--tinta); }
+  .forma h3 b { font: 700 14px/1 var(--mono); color: #fff; background: var(--terra); border-radius: 999px; padding: 5px 10px; margin-right: 8px; vertical-align: 4px; }
+  .forma p { margin: 0 0 10px; }
+  .chip { display: inline-block; font: 600 12px/1 var(--mono); letter-spacing: .04em; color: var(--tinta); background: #fff; border: 1px solid var(--linea); border-radius: 999px; padding: 6px 10px; margin: 4px 6px 0 0; }
+  .tabla { width: 100%; border-collapse: collapse; margin: 10px 0 0; font-size: 15px; background: #fff; border-radius: 12px; overflow: hidden; }
+  .tabla td { border-top: 1px solid var(--linea); padding: 9px 12px; vertical-align: top; } .tabla tr:first-child td { border-top: 0; }
+  .tabla td:first-child { font: 600 14px var(--mono); color: var(--terra-osc); white-space: nowrap; }
+  .sk { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; margin: 12px 0; padding: 12px; background: var(--carta); border: 1px solid var(--linea); border-radius: 16px; }
+  .sk img { width: 150px; height: 84px; object-fit: cover; border-radius: 10px; border: 1px solid var(--linea); display: block; }
+  .sk h3 { margin: 0 0 4px; font: 700 17px/1.25 var(--sans); } .sk h3 b { display: inline-block; min-width: 24px; height: 24px; border-radius: 50%; background: var(--terra); color: #fff; font: 700 13px/24px var(--sans); text-align: center; margin-right: 6px; }
+  .sk p { margin: 0 0 6px; font-size: 15px; line-height: 1.45; } .sk .gh { font: 600 12.5px/1.3 var(--mono); word-break: break-all; }
+  .sk .term { margin-top: 8px; } .sk .term pre { font-size: 12.5px; padding: 10px 12px; } .sk .copiar { margin-top: 8px; padding: 6px 12px; font-size: 13px; }
+  @media (max-width: 480px) { .sk { grid-template-columns: 1fr; } .sk img { width: 100%; height: auto; aspect-ratio: 464 / 260; } }
+  .cuatro { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: c; display: grid; gap: 10px; }
+  .cuatro li { counter-increment: c; position: relative; background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px 12px 54px; font-size: 15.5px; }
+  .cuatro li:before { content: counter(c); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--tinta); color: #fff; font: 700 14px/28px var(--sans); text-align: center; }
+  .cuatro li b { color: var(--tinta); }
+  .pegala { margin: -8px 0 30px; padding: 16px 18px; background: var(--rosa); border: 1px solid #EBC3B3; border-left: 6px solid var(--terra); border-radius: 16px; }
+  .pegala p { margin: 0 0 10px; font-size: 16px; } .pegala .term pre { white-space: pre-wrap; word-break: break-word; }
+</style>
+<style id="iv2">
+  .iv2top { display: block; background: var(--rosa, #F6DED5); border: 1px solid #EBC3B3; border-left: 6px solid var(--terra, #D9774F); border-radius: 14px; padding: 14px 16px; margin: 0 0 30px; font-size: 16px; line-height: 1.45; color: var(--tinta, #1F1D1A); text-decoration: none; }
+  .iv2top .iv2h { margin: 0 0 10px; }
+  .iv2top b { color: var(--terra-osc, #B85C37); }
+  .iv2top ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .iv2top li { display: flex; align-items: center; gap: 10px; margin: 0; }
+  .iv2top li img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  .iv2top .iv2mas { display: block; margin-top: 10px; font-weight: 700; color: var(--terra-osc, #B85C37); }
+  .imperio.iv2 h3.iv2ya { color: #fff; font: 700 18px/1.3 var(--sans, system-ui, sans-serif); margin: 22px 0 10px; }
+  .imperio.iv2 .iv2casos { display: grid; gap: 10px; margin: 0 0 18px; }
+  .imperio.iv2 .iv2caso { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 10px 12px; }
+  .imperio.iv2 .iv2caso img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid rgba(255,255,255,.25); }
+  .imperio.iv2 .iv2caso p { margin: 0; font-size: 15.5px; line-height: 1.45; }
+  .imperio.iv2 .iv2caso .iv2ini { width: 56px; height: 56px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: var(--terra, #D9774F); color: #fff; font: 700 22px/1 var(--sans, system-ui, sans-serif); border: 2px solid rgba(255,255,255,.25); }
+  .imperio.iv2 .iv2caso.iv2nat { display: block; padding: 0; overflow: hidden; }
+  .imperio.iv2 .iv2caso.iv2nat img { width: 100%; max-width: 480px; height: auto; margin: 0 auto; border-radius: 0; border: 0; display: block; object-fit: contain; }
+  .imperio.iv2 .iv2caso.iv2nat p { padding: 12px 14px 14px; }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="cabeza">
+    <img src="img/mascota-regalo.png" alt="">
+    <span class="etiqueta">GRATIS · EN ESPAÑOL</span>
+  </div>
+  <style>
+    .plano{margin:0 0 22px;padding:14px 14px 16px;background:#fff;border:1px solid var(--linea);border-radius:18px}
+    .plano img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--linea);border-radius:12px}
+    .plano h3{margin:14px 0 4px;font:700 18px/1.25 var(--sans)}
+    .plano h3 b{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;font:700 14px/26px var(--sans);text-align:center;margin-right:8px}
+    .plano p{margin:0 0 8px;font-size:15.5px;line-height:1.45}
+    .plano .pide{margin:12px 0 6px;font:600 12.5px/1.2 var(--mono);letter-spacing:.05em;color:var(--terra-osc)}
+    .plano .term pre{white-space:pre-wrap;word-break:break-word}
+  </style>
+  <h1>Las 5 skills con las que Claude hace tus planos de <em>AutoCAD</em></h1>
+  <p class="bajada">Le describes el plano en español y Claude te entrega el archivo <b>.dxf</b> listo para abrir y editar en AutoCAD: la planta de una casa, el levantamiento de un terreno, el perfil de un camino, una pieza mecánica o la instalación eléctrica. <strong>Las 5 son gratis.</strong> Aquí tienes cada una, qué pedirle, cómo instalarlas y la estrategia.</p>
+
+  <a class="iv2top" href="#imperio">
+    <p class="iv2h">&#128640; <b>Lo que vas a instalar aquí es solo una pieza.</b> Los agentes Imperio completos ya trabajan solos en negocios reales:</p>
+    <ul>
+      <li><img src="img/caso-francia.jpg" alt="Francia Salazar" width="44" height="44"><span><b>Francia</b>, estética: factura unos <b>30.000 USD al mes</b>.</span></li>
+      <li><img src="img/caso-pablo.jpg" alt="Dr. Pablo Gavilanes" width="44" height="44"><span><b>Dr. Pablo Gavilanes</b>, ginecólogo: adicionó <b>+5.000 USD extras por mes</b>.</span></li>
+      <li><img src="img/caso-andres.jpg" alt="Andrés, dueño de un glamping" width="44" height="44"><span><b>Andrés</b>, glamping: <b>duplicó sus reservas en 60 días</b>.</span></li>
+    </ul>
+    <span class="iv2mas">Al final te cuento cómo funciona &darr;</span>
+  </a>
+
+  <section class="seccion">
+    <h2>Las <em>5 skills</em></h2>
+    <p>Estos planos los hizo Claude Code con cada skill para mi video. Copia el pedido, cámbiale los datos por los tuyos y pégalo en Claude Code.</p>
+  </section>
+
+  <article class="plano">
+    <img src="img/p1-planta.jpg" alt="Planta arquitectónica de una casa de 3 habitaciones hecha por Claude" loading="lazy" width="900" height="1068">
+    <h3><b>1</b>Planta arquitectónica</h3>
+    <p>Muros con achurado, puertas con su abatimiento, ventanas, muebles, el área de cada espacio, cotas a ejes, cuadro de áreas y membrete.</p>
+    <p class="pide">PÍDESELO ASÍ</p>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Claude Code</span></div><pre id="pedido1">Hazme la planta arquitectónica de una casa de 3 habitaciones en un terreno de 10 x 20 metros: cochera al frente, sala-comedor, cocina, un baño, un pasillo a las habitaciones y jardín atrás. Ponle muebles, cotas y el cuadro de áreas.</pre></div><button class="copiar" type="button" data-copiar-de="pedido1">📋 Copiar</button>
+  </article>
+
+  <article class="plano">
+    <img src="img/p2-cuadro.jpg" alt="Levantamiento topográfico con el cuadro de construcción hecho por Claude" loading="lazy" width="900" height="574">
+    <h3><b>2</b>Cuadro de construcción</h3>
+    <p>El polígono de tu terreno con rumbos, distancias, colindancias, superficie en m² y hectáreas, perímetro y el cuadro de construcción.</p>
+    <p class="pide">PÍDESELO ASÍ</p>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Claude Code</span></div><pre id="pedido2">Estas son las coordenadas de los vértices de mi terreno: [pégalas aquí, o dime dónde está la foto de la libreta o el Excel]. Hazme el polígono y el cuadro de construcción con rumbos, distancias, superficie y perímetro.</pre></div><button class="copiar" type="button" data-copiar-de="pedido2">📋 Copiar</button>
+  </article>
+
+  <article class="plano">
+    <img src="img/p3-perfil.jpg" alt="Perfil longitudinal de un camino con corte y terraplén hecho por Claude" loading="lazy" width="900" height="496">
+    <h3><b>3</b>Perfil de terreno</h3>
+    <p>El perfil de un camino o una calle: terreno natural, rasante con sus pendientes, zonas de corte y terraplén y la tabla de cadenamientos y elevaciones.</p>
+    <p class="pide">PÍDESELO ASÍ</p>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Claude Code</span></div><pre id="pedido3">Con este Excel de nivelación del camino [dime dónde está], propón una rasante, calcula el corte y el terraplén y hazme el perfil longitudinal.</pre></div><button class="copiar" type="button" data-copiar-de="pedido3">📋 Copiar</button>
+  </article>
+
+  <article class="plano">
+    <img src="img/p4-brida.jpg" alt="Plano de taller de una brida con vista frontal y corte A-A hecho por Claude" loading="lazy" width="900" height="733">
+    <h3><b>4</b>Brida mecánica</h3>
+    <p>El plano de taller de una brida: vista frontal con barrenos, corte A-A con achurado, cotas, cuadro de datos y peso calculado.</p>
+    <p class="pide">PÍDESELO ASÍ</p>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Claude Code</span></div><pre id="pedido4">Hazme el plano de taller de una brida slip-on de 4 pulgadas clase 150, con vista frontal, corte A-A y cuadro de datos.</pre></div><button class="copiar" type="button" data-copiar-de="pedido4">📋 Copiar</button>
+  </article>
+
+  <article class="plano">
+    <img src="img/p5-unifilar.jpg" alt="Diagrama unifilar y cuadro de cargas de una casa hecho por Claude" loading="lazy" width="900" height="526">
+    <h3><b>5</b>Diagrama unifilar</h3>
+    <p>Calcula el cuadro de cargas de una casa (corriente, interruptores, calibres y balanceo de fases) y dibuja el diagrama unifilar. Está pensado para México: 220/127 V.</p>
+    <p class="pide">PÍDESELO ASÍ</p>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Claude Code</span></div><pre id="pedido5">Mi cliente me mandó la lista de aparatos de su casa de 2 niveles: [pégala aquí]. Hazme el cuadro de cargas y el diagrama unifilar con interruptores, calibres y balanceo de fases.</pre></div><button class="copiar" type="button" data-copiar-de="pedido5">📋 Copiar</button>
+  </article>
+
+  <ul class="avisos">
+    <li>🧰 <b>Necesitas:</b> Claude Code (plan Pro) y AutoCAD o cualquier programa que abra archivos .dxf. Python y sus librerías los instala Claude.</li>
+  </ul>
+
+
+  <section class="paso">
+    <div class="num">1</div>
+    <h2>Ten tu cuenta de <em>Claude</em> con plan Pro</h2>
+    <p>Claude Code viene con el plan <b>Pro</b> (unos 20 dólares al mes). El plan gratis no lo incluye. Si ya pagas Pro o Max, salta al paso 2.</p>
+    <a class="boton" href="https://claude.com/pricing" target="_blank" rel="noopener">Ver planes de Claude →</a>
+  </section>
+
+  <section class="paso">
+    <div class="num">2</div>
+    <h2>Instala <em>Claude Code</em></h2>
+    <p>Escribe <b>terminal</b> en el buscador de tu computador y ábrela. Pega el comando de tu sistema y dale Enter. No muestra avance mientras descarga: espera a que termine.</p>
+    <span class="sis">WINDOWS</span>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Windows PowerShell</span></div><pre id="winst">irm https://claude.ai/install.ps1 | iex</pre></div><button class="copiar" type="button" data-copiar-de="winst">📋 Copiar</button>
+    <span class="sis">MAC</span>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Terminal</span></div><pre id="macinst">curl -fsSL https://claude.ai/install.sh | bash</pre></div><button class="copiar" type="button" data-copiar-de="macinst">📋 Copiar</button>
+    <p class="nota" style="margin-top:12px">Cuando termine, cierra la terminal y vuelve a abrirla. Los comandos son los de la <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">página oficial de instalación</a>. ¿Prefieres sin terminal? La <a href="https://claude.ai/download" target="_blank" rel="noopener">app de Claude para el computador</a> trae Claude Code en la pestaña <b>Code</b>.</p>
+  </section>
+
+  <section class="paso">
+    <div class="num">3</div>
+    <h2>Escribe <em>claude</em> e inicia sesión</h2>
+    <p>Crea una carpeta en <b>Documentos</b> llamada <code>planos-autocad</code>. Luego, en la terminal:</p>
+    <span class="sis">WINDOWS</span>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Windows PowerShell</span></div><pre id="wincd">cd ~\Documents\planos-autocad
+claude</pre></div><button class="copiar" type="button" data-copiar-de="wincd">📋 Copiar</button>
+    <span class="sis">MAC</span>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Terminal</span></div><pre id="maccd">cd ~/Documents/planos-autocad
+claude</pre></div><button class="copiar" type="button" data-copiar-de="maccd">📋 Copiar</button>
+    <p class="nota" style="margin-top:12px">La primera vez te abre el navegador para entrar con tu cuenta de Claude. Entras, vuelves a la terminal y ya está Claude Code esperando tu mensaje. Si te pide permiso para crear archivos o instalar algo, acéptalo: así trabaja.</p>
+  </section>
+
+  <div class="pegala">
+    <p>&#128073; <b>A partir de aquí, puedes pegarle esta página a Claude</b> y él te guiará para instalar las 5 skills y hacer tu primer plano.</p>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Claude Code</span></div><pre id="guia">Lee esta guía y guíame paso a paso para instalar las 5 skills y hacer mi primer plano de AutoCAD: https://diegodoc1111.github.io/autocad-con-claude/</pre></div><button class="copiar" type="button" data-copiar-de="guia">📋 Copiar</button>
+  </div>
+
+  <section class="paso">
+    <div class="num">4</div>
+    <h2>Instala las <em>5 skills</em></h2>
+    <p>Copia este mensaje, pégalo en Claude Code y dale Enter:</p>
+    <div class="term"><div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Claude Code</span></div><pre id="instalar">Instala las skills de AutoCAD de este repositorio siguiendo su archivo INSTALAR.md: https://github.com/diegodoc1111/autocad-con-claude</pre></div><button class="copiar" type="button" data-copiar-de="instalar">📋 Copiar</button>
+    <p class="nota" style="margin-top:12px">Claude copia las 5 skills, instala las librerías de Python que usan y prueba un ejemplo. Cuando termine, escribe <code>/exit</code> y vuelve a abrir Claude Code con <code>claude</code> para que cargue las skills nuevas.</p>
+  </section>
+
+  <section class="paso">
+    <div class="num">5</div>
+    <h2>Pide tu plano y ábrelo en <em>AutoCAD</em></h2>
+    <p>Copia uno de los pedidos de arriba, cámbiale los datos por los tuyos y pégalo. Claude te muestra una vista previa y te deja el archivo <b>.dxf</b> en tu carpeta <code>planos-autocad</code>.</p>
+    <p>En AutoCAD: <b>Archivo › Abrir</b>, en <b>Tipo de archivo</b> eliges <b>DXF</b>, abres el plano y escribes <code>ZOOM</code> y luego <code>E</code> para verlo completo. ¿Quieres cambiar algo? Díselo a Claude: <i>«haz la habitación 1 medio metro más ancha»</i>.</p>
+    <p class="nota" style="margin-top:12px">Es un punto de partida, no un plano para firmar: las medidas de norma y los cálculos los revisa y firma el profesional responsable.</p>
+  </section>
+
+  <section class="seccion">
+    <h2>La <em>estrategia</em>: que la IA trabaje para tu negocio</h2>
+    <p>Un plano es una sola pieza. Así usamos estos agentes de IA para que un negocio, como un estudio de arquitectura o de ingeniería, venda más en automático:</p>
+    <ol class="cuatro">
+      <li><b>Usamos Claude Code</b>, el mismo que hace estos planos.</li>
+      <li><b>Le pegamos los agentes Imperio</b>: cada uno con su puesto, como un empleado.</li>
+      <li><b>Ellos hacen todo el trabajo:</b> crean los anuncios, editan los videos, pautan y optimizan los anuncios en Meta Ads como tu trafficker, crean la página web y los videos de venta, responden los mensajes y le hacen seguimiento a cada cliente. Todo en automático, mientras tú solo te preocupas por recibir el dinero de las ventas.</li>
+      <li><b>El negocio vende más</b> y reemplaza el trabajo de 4 personas por una suscripción de unos pocos dólares al mes.</li>
+    </ol>
+    <p class="nota" style="margin-top:12px">Así es como los negocios de mis clientes están vendiendo más. Abajo te cuento cómo funcionan los agentes Imperio.</p>
+  </section>
+
+<section class="imperio iv2" id="imperio">
+    <h2>Las empresas que sobrevivan serán las que usen <em>IA</em></h2>
+    <p>Los agentes Imperio hacen en <b>3 días el trabajo de todo un mes</b>. Reemplazan una nómina de 4 empleados (<b>2.000 a 4.000 USD al mes</b>) por una IA que cuesta <b>unos pocos dólares por mes</b>.</p>
+    <p>Primero, los negocios que los usen van a multiplicar sus márgenes. Después, van a ser los únicos que queden: nadie podrá competir en precio con quien lo hace todo sin humanos lentos y caros.</p>
+    <h3 class="iv2ya">Ya está pasando:</h3>
+    <div class="iv2casos">
+      <div class="iv2caso"><img src="img/caso-francia.jpg" alt="Francia Salazar" width="56" height="56"><p><b>Francia Salazar</b>, estética: factura unos <b>30.000 USD al mes, 11.000 más que antes</b>, con los agentes trabajando solos.</p></div>
+      <div class="iv2caso"><img src="img/caso-pablo.jpg" alt="Dr. Pablo Gavilanes" width="56" height="56"><p><b>Dr. Pablo Gavilanes</b>, ginecólogo: <b>+5.000 USD extras al mes</b> en consultas, casi <b>30.000 USD extra en 6 meses</b>. Los agentes hacen el 95&nbsp;% del trabajo.</p></div>
+      <div class="iv2caso"><img src="img/caso-andres.jpg" alt="Andrés, dueño de un glamping" width="56" height="56"><p><b>Andrés</b>, glamping: sus reservas llevaban 3 años cayendo por la competencia; <b>las duplicó en 60 días</b>.</p></div>
+      <div class="iv2caso"><span class="iv2ini" aria-hidden="true">S</span><p><b>Simón</b> pasó de dormir en un colchón a generar <b>hasta 11.000 dólares en un mes</b>.</p></div>
+      <div class="iv2caso"><span class="iv2ini" aria-hidden="true">M</span><p><b>Martín</b> facturó <b>medio millón de dólares</b> en cursos online con mi conocimiento, el mismo que hoy está clonado en sus agentes de IA.</p></div>
+      <div class="iv2caso iv2nat"><img src="img/caso-natalia-v2.jpg" alt="Natalia junto a su Lamborghini Urus" width="720" height="900" loading="lazy"><p><b>Natalia</b> se convirtió en <b>la vendedora #1 de bienes raíces en Dubái</b> gracias a los agentes Imperio y a mi acompañamiento. La premiaron con un <b>Lamborghini Urus avaluado en 300.000 USD</b>.</p></div>
+    </div>
+    <p>Te hacen el contenido y los anuncios, editan tus videos, publican por ti, hacen tus páginas web y tus campañas en Meta, y hasta responden tus mensajes y hacen seguimiento de forma automática. <b>Sin saber de tecnología.</b></p>
+    <a class="boton" href="https://ig.me/m/soydiegoosorio" target="_blank" rel="noopener">Escríbeme &ldquo;IMPERIO&rdquo; por Instagram &rarr;</a>
+    <p class="nota">Te cuento cómo funciona y si encaja con tu negocio.</p>
+  </section>
+
+  <footer>
+    <p>Guía de <a href="https://instagram.com/soydiegoosorio">@soydiegoosorio</a>. Esta guía también está en <a href="https://github.com/diegodoc1111/autocad-con-claude">GitHub</a>.</p>
+    <p><em>Úsalo y compártelo.</em></p>
+  </footer>
+
+</main>
+<script>
+  function copiarTexto(t, boton) {
+    var listo = function () { var o = boton.textContent; boton.textContent = "✅ Copiado"; setTimeout(function () { boton.textContent = o; }, 1800); };
+    var respaldo = function () {
+      var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", "");
+      a.style.position = "fixed"; a.style.top = "-1000px"; document.body.appendChild(a); a.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(a);
+      if (ok) { listo(); } else { boton.textContent = "Mantén presionado el texto para copiarlo"; }
+    };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(listo, respaldo); } else { respaldo(); }
+  }
+  document.querySelectorAll("[data-copiar-de]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.getAttribute("data-copiar-de"));
+      var t = el.innerText.replace(/^❯\s*/, "");
+      copiarTexto(t, b);
+    });
+  });
+</script>
+
+</body>
+</html>
